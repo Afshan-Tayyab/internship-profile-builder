@@ -82,11 +82,11 @@ print("========================================")
 
 print("\nPlease enter your Technical Skills.\n")
 
-skill1 = input("Enter your Skill 1 : ")
-skill2 = input("Enter your Skill 2 : ")
-skill3 = input("Enter your Skill 3 : ")
-skill4 = input("Enter your Skill 4 : ")
-skill5 = input("Enter your Skill 5 : ")
+skill1 = input("Enter your Skill 1 : ").lower()
+skill2 = input("Enter your Skill 2 : ").lower()
+skill3 = input("Enter your Skill 3 : ").lower()
+skill4 = input("Enter your Skill 4 : ").lower()
+skill5 = input("Enter your Skill 5 : ").lower()
 
 skills = [skill1, skill2, skill3, skill4, skill5]
 
@@ -299,4 +299,76 @@ print(profile["Career Objective"])
 print("\n========================================")
 print("THANK YOU FOR USING")
 print("INTERNSHIP PROFILE BUILDER")
+print("========================================")
+
+
+
+
+# ====================================
+# PHASE 11 - AI CAREER ADVISOR
+# ====================================
+
+print("\n========================================")
+print("         AI CAREER ADVISOR")
+print("========================================")
+
+print("\nAnalyzing your profile...\n")
+
+
+if "python" in skills and "html" in skills and "css" in skills:
+    role = "Python Full Stack Developer Intern"
+
+elif "python" in skills and "sql" in skills:
+    role = "Python Backend Developer Intern"
+
+elif "html" in skills and "css" in skills and "javascript" in skills:
+    role = "Frontend Developer Intern"
+
+elif "python" in skills:
+    role = "Python Developer Intern"
+
+elif "sql" in skills:
+    role = "Database Intern"
+
+else:
+    role = "Software Engineering Intern"
+
+print("========================================")
+print("AI RECOMMENDATION")
+print("========================================")
+print(f"Recommended Role : {role}")
+
+print("\nSuggested Next Skills")
+
+if role == "Python Full Stack Developer Intern":
+    print("- Django")
+    print("- JavaScript")
+    print("- React")
+
+elif role == "Python Backend Developer Intern":
+    print("- Django")
+    print("- REST API")
+    print("- Docker")
+
+elif role == "Python Developer Intern":
+    print("- SQL")
+    print("- Git")
+    print("- Flask")
+
+elif role == "Frontend Developer Intern":
+    print("- React")
+    print("- Bootstrap")
+    print("- Git")
+
+elif role == "Database Intern":
+    print("- MySQL")
+    print("- PostgreSQL")
+    print("- Database Design")
+
+else:
+    print("- DSA")
+    print("- GitHub")
+    print("- Problem Solving")
+
+print("\nAI Analysis Completed Successfully!")
 print("========================================")
