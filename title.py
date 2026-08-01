@@ -372,3 +372,214 @@ else:
 
 print("\nAI Analysis Completed Successfully!")
 print("========================================")
+
+
+
+
+# ====================================
+# PHASE 12 - RESUME SCORE
+# ====================================
+
+print("\n========================================")
+print("           RESUME SCORE")
+print("========================================")
+
+score = 0
+
+# CGPA Score
+try:
+    cgpa_value = float(cgpa)
+
+    if cgpa_value >= 9:
+        score += 25
+    elif cgpa_value >= 8:
+        score += 20
+    elif cgpa_value >= 7:
+        score += 15
+    else:
+        score += 10
+
+except:
+    score += 0
+
+
+# Skills Score
+score += len(skills) * 5
+
+
+# Projects Score
+score += len(projects) * 10
+
+
+# Certifications Score
+score += len(certifications) * 5
+
+
+print(f"Your Resume Score : {score}/100")
+
+print("\nResume Analysis")
+
+if score >= 85:
+    print("Excellent! Your profile is internship ready.")
+
+elif score >= 70:
+    print("Good profile. Keep building projects and practicing DSA.")
+
+elif score >= 50:
+    print("Average profile. Improve your skills and projects.")
+
+else:
+    print("You should improve your profile before applying.")
+
+print("========================================")
+
+
+
+
+# ====================================
+# PHASE 13 - SKILL GAP ANALYZER
+# ====================================
+
+print("\n========================================")
+print("        SKILL GAP ANALYZER")
+print("========================================")
+
+required_skills = []
+
+if role == "Python Full Stack Developer Intern":
+    required_skills = [
+        "python",
+        "html",
+        "css",
+        "javascript",
+        "django",
+        "sql",
+        "git"
+    ]
+
+elif role == "Python Backend Developer Intern":
+    required_skills = [
+        "python",
+        "django",
+        "fastapi",
+        "sql",
+        "git",
+        "rest api"
+    ]
+
+elif role == "Frontend Developer Intern":
+    required_skills = [
+        "html",
+        "css",
+        "javascript",
+        "bootstrap",
+        "git"
+    ]
+
+elif role == "Python Developer Intern":
+    required_skills = [
+        "python",
+        "sql",
+        "git"
+    ]
+
+elif role == "Database Intern":
+    required_skills = [
+        "sql",
+        "postgresql",
+        "database design"
+    ]
+
+else:
+    required_skills = [
+        "python",
+        "git",
+        "dsa"
+    ]
+
+missing_skills = []
+
+for skill in required_skills:
+    if skill not in skills:
+        missing_skills.append(skill)
+
+print(f"\nRecommended Role : {role}")
+
+if len(missing_skills) == 0:
+    print("\nExcellent! You already have all the required skills.")
+else:
+    print("\nSkills You Should Learn Next:")
+
+    for skill in missing_skills:
+        print("-", skill.title())
+
+print("\nKeep learning consistently and update your profile regularly.")
+
+print("========================================")
+
+
+
+
+# ====================================
+# PHASE 14 - INTERNSHIP ELIGIBILITY CHECKER
+# ====================================
+
+print("\n========================================")
+print("    INTERNSHIP ELIGIBILITY CHECKER")
+print("========================================")
+
+eligible = True
+reasons = []
+
+# Check CGPA
+try:
+    cgpa_value = float(cgpa)
+
+    if cgpa_value < 6.5:
+        eligible = False
+        reasons.append("CGPA should be at least 6.5")
+
+except:
+    eligible = False
+    reasons.append("Invalid CGPA")
+
+# Check Skills
+if len(skills) < 3:
+    eligible = False
+    reasons.append("At least 3 technical skills are recommended")
+
+# Check Projects
+if len(projects) < 2:
+    eligible = False
+    reasons.append("Complete at least 2 projects")
+
+# Check Certifications
+if len(certifications) < 1:
+    eligible = False
+    reasons.append("Add at least 1 certification")
+
+print("\nEligibility Result")
+print("------------------------------")
+
+if eligible:
+    print("Congratulations!")
+    print("You are eligible to apply for internships.")
+else:
+    print("You are not fully ready for internships yet.")
+    print("\nAreas to Improve:")
+
+    for reason in reasons:
+        print("-", reason)
+
+print("\nBest Practices Before Applying")
+print("------------------------------")
+print("- Keep your GitHub updated")
+print("- Solve LeetCode problems regularly")
+print("- Participate in hackathons")
+print("- Improve DSA and Aptitude")
+print("- Build real-world projects")
+print("- Update your resume and LinkedIn profile")
+
+print("\n========================================")
+print("Eligibility Check Completed Successfully!")
+print("========================================")
